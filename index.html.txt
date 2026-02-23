@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Color Prediction Game</title>
+<meta charset="UTF-8">
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;margin:0;padding:0}
+.box{max-width:420px;margin:auto;padding:20px}
+h2{margin-bottom:10px}
+.btn{padding:15px;margin:10px 0;border:none;border-radius:10px;font-size:18px;width:100%;color:white;cursor:pointer}
+.red{background:#dc2626}
+.green{background:#16a34a}
+.violet{background:#7c3aed}
+.wallet{background:#1e293b;padding:12px;border-radius:8px;margin-bottom:10px}
+.timer{font-size:32px;margin:15px;font-weight:bold}
+.log{margin-top:10px;font-size:14px;min-height:20px}
+.footer{margin-top:20px;font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>🎮 Color Prediction Game</h2>
+
+<div class="wallet">Wallet: ₹<span id="wallet">1000</span></div>
+
+<div class="timer">⏱ <span id="timer">30</span>s</div>
+
+<button class="btn red" onclick="bet('red')">🔴 Bet on Red (2x)</button>
+<button class="btn green" onclick="bet('green')">🟢 Bet on Green (2x)</button>
+<button class="btn violet" onclick="bet('violet')">🟣 Bet on Violet (4.5x)</button>
+
+<div class="log" id="log"></div>
+
+<div class="footer">
+Demo Version • Free GitHub Live
+</div>
+</div>
+
+<script>
+let time = 30;
+let wallet = 1000;
+let userBet = null;
+let betAmount = 100;
+
+setInterval(()=>{
+ time--;
+ document.getElementById("timer").innerText = time;
+ if(time<=0){
+   generateResult();
+   time = 30;
+ }
+},1000);
+
+function bet(color){
+ userBet = color;
+ document.getElementById("log").innerText = "Bet placed on " + color.toUpperCase();
+}
+
+function generateResult(){
+ let manual = localStorage.getItem("manual_result");
+ let result;
+ if(manual){
+   result = manual;
+   localStorage.removeItem("manual_result");
+ }else{
+   let colors = ["red","green","violet"];
+   result = colors[Math.floor(Math.random()*3)];
+ }
+
+ if(userBet){
+   if(userBet == result){
+     let win = betAmount*2;
+     if(result=="violet") win = betAmount*4.5;
+     wallet += win;
+     document.getElementById("log").innerText = "🎉 WIN! Result: " + result.toUpperCase() + " | +" + win;
+   }else{
+     wallet -= betAmount;
+     document.getElementById("log").innerText = "❌ LOSS! Result: " + result.toUpperCase() + " | -" + betAmount;
+   }
+ }else{
+   document.getElementById("log").innerText = "No bet | Result: " + result.toUpperCase();
+ }
+
+ document.getElementById("wallet").innerText = wallet;
+ userBet = null;
+}
+</script>
+
+</body>
+</html>

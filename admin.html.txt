@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<meta charset="UTF-8">
+<style>
+body{font-family:Arial;background:#020617;color:white;text-align:center;margin:0;padding:0}
+.box{max-width:420px;margin:auto;padding:20px}
+h2{margin-bottom:15px}
+.btn{padding:14px;margin:10px 0;border:none;border-radius:10px;font-size:18px;width:100%;color:white;cursor:pointer}
+.red{background:#dc2626}
+.green{background:#16a34a}
+.violet{background:#7c3aed}
+.status{margin-top:15px;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>🛠 Admin Result Panel</h2>
+
+<button class="btn red" onclick="setResult('red')">Set RED</button>
+<button class="btn green" onclick="setResult('green')">Set GREEN</button>
+<button class="btn violet" onclick="setResult('violet')">Set VIOLET</button>
+
+<div class="status" id="status">No manual result set</div>
+</div>
+
+<script>
+function setResult(color){
+ localStorage.setItem("manual_result", color);
+ document.getElementById("status").innerText = "Manual Result Set: " + color.toUpperCase();
+}
+</script>
+
+</body>
+</html>
